@@ -10,8 +10,6 @@ const SIDE_LINKS = [
   { href: "/history", label: "Report history" },
   { href: "/ai-detector", label: "AI Detector" },
   { href: "/ai-humanizer", label: "AI Humanizer" },
-  { href: "/da-checker", label: "DA Checker" },
-  { href: "/traffic-checker", label: "Traffic Checker" },
   { href: "/settings", label: "Account settings" },
   { href: "/billing", label: "Plan & billing" },
 ];

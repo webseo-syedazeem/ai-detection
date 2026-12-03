@@ -34,28 +34,6 @@ export const TOOLS: ToolMeta[] = [
     guideSummary:
       "Choose a tone, compare the original and revised text side by side, inspect AI score improvement and export your draft.",
   },
-  {
-    index: 2,
-    name: "DA Checker",
-    title: "Free Domain Authority Checker",
-    description: "Explore the authority metrics behind a domain.",
-    cta: "Check authority",
-    slug: "da-checker",
-    badge: "LIVE AUDIT",
-    guideSummary:
-      "Inspect real-time Domain Authority, Page Authority, SSL/HSTS security, DNS records, domain age and on-page SEO health.",
-  },
-  {
-    index: 3,
-    name: "Traffic Checker",
-    title: "Free Website Traffic Checker",
-    description: "Explore estimated visits and search visibility.",
-    cta: "Check traffic",
-    slug: "traffic-checker",
-    badge: "LIVE AUDIT",
-    guideSummary:
-      "Explore estimated monthly visits, organic channel share, extracted keywords, sitemap scale and visibility trends.",
-  },
 ];
 
 export const SAMPLE_TEXT =
@@ -116,24 +94,24 @@ export const ARTICLES: ArticleData[] = [
     ],
   },
   {
-    slug: "what-domain-authority-actually-means",
-    category: "SEO essentials",
-    title: "What domain authority actually means",
+    slug: "how-burstiness-and-perplexity-distinguish-writing",
+    category: "Writing craft",
+    title: "How burstiness and perplexity shape natural prose",
     excerpt:
-      "Domain Authority is a comparative metric that estimates relative ranking potential. Compare relevant competitors, check technical health and investigate link quality.",
+      "Predictable pacing makes drafts feel robotic. Learn how sentence variation, active verbs, and specific phrasing create unmistakable human flow.",
     readTime: "4 min read",
     sections: [
       {
-        heading: "Comparative authority vs direct ranking factors",
-        body: "Authority scores operate on a 0–100 logarithmic scale comparing domains against one another. Moving from 20 to 30 is far easier than moving from 70 to 80.",
+        heading: "Understanding perplexity in prose",
+        body: "Perplexity captures how predictable the next word choice is. Large language models frequently select safe, high-probability connectors and generic verbs unless carefully edited.",
       },
       {
-        heading: "Technical foundations support authority",
-        body: "Strong SSL/HSTS configuration, clean DNS/SPF/DMARC trust records, fast response times, canonical URLs, XML sitemaps, and structured Schema.org data ensure crawlers index and trust your pages reliably.",
+        heading: "Why burstiness improves reader engagement",
+        body: "Burstiness measures variation in sentence structure and length. Blending short punchy takeaways with deeper explanations keeps readers attentive and eliminates monotony.",
       },
       {
-        heading: "Benchmark within your niche",
-        body: "Instead of chasing an arbitrary global score, benchmark your domain against the top three organic competitors ranking for your target keywords.",
+        heading: "Refining tone with TextRank AI Humanizer",
+        body: "Select Natural, Professional, Simple, or Academic voice modes in the AI Humanizer to tailor rhythm while preserving your factual meaning and citations.",
       },
     ],
   },
@@ -149,12 +127,12 @@ export const ROLES = [
     description: "Refine tone and improve clarity.",
   },
   {
-    title: "SEO specialists",
-    description: "Explore authority and search visibility.",
+    title: "Educators & editors",
+    description: "Inspect sentence patterns and writing originality.",
   },
   {
     title: "Business teams",
-    description: "Create consistent, useful content.",
+    description: "Create consistent, authentic brand content.",
   },
 ];
 
@@ -164,16 +142,16 @@ export const FAQS = [
     a: "No detector offers absolute proof, because detection is probabilistic. TextRank evaluates perplexity, burstiness, and sentence-level linguistic markers so you can review context and flagged phrasing accurately.",
   },
   {
-    q: "Can I use the tools without an account?",
-    a: "Yes, all four live tools work immediately from the workspace without signing in. Creating a free account saves your report history across devices in your workspace.",
+    q: "Can I use the AI Detector and AI Humanizer without an account?",
+    a: "Yes, both live tools work immediately from the workspace without signing in. Creating a free account saves your report history across devices in your workspace.",
   },
   {
-    q: "What is Domain Authority?",
-    a: "Domain Authority estimates a website's relative ranking potential on a 0–100 scale. TextRank combines live DNS, SSL/HSTS, domain age (RDAP), technical SEO audits, and external authority signals.",
+    q: "Does the AI Humanizer change the meaning of my draft?",
+    a: "No. TextRank preserves your facts, numbers, and core arguments while removing template AI phrasing, adjusting sentence rhythm, and matching your chosen tone.",
   },
   {
-    q: "How are website traffic estimates calculated?",
-    a: "TextRank inspects live site signals including sitemap scale, keyword structure, domain authority, response performance, and public web visibility metrics to model estimated monthly visits and channel breakdown.",
+    q: "What tones does the AI Humanizer support?",
+    a: "You can choose between Natural, Professional, Simple, and Academic tones depending on your audience and publication format.",
   },
   {
     q: "How is my text and report data handled?",

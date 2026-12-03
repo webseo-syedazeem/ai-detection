@@ -22,16 +22,14 @@ export default function TermsPage() {
           <div className="panel" style={{ maxWidth: 840, margin: "0 auto" }}>
             <h2>Using TextRank responsibly</h2>
             <p>
-              TextRank provides probabilistic AI pattern detection, text
-              refinement, and live public domain/SEO telemetry. Users should
-              review automated outputs alongside context and factual verification
-              before publishing.
+              TextRank provides probabilistic AI pattern detection and
+              tone-aware text refinement. Users should review automated outputs
+              alongside context and factual verification before publishing.
             </p>
-            <h2 style={{ marginTop: 22 }}>Public domain queries</h2>
+            <h2 style={{ marginTop: 22 }}>Acceptable use</h2>
             <p>
-              Domain authority and traffic checks inspect publicly reachable DNS,
-              RDAP, HTTP, and sitemap signals. Automated scraping or abuse of the
-              service is prohibited.
+              You retain ownership of the text you analyze or refine. Automated
+              scraping or abusive load against service endpoints is prohibited.
             </p>
             <h2 style={{ marginTop: 22 }}>Accounts</h2>
             <p>

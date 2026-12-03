@@ -53,7 +53,7 @@ export default function HistoryPage() {
         <div className="wrap">
           <div className="kicker">DASHBOARD</div>
           <h1>Report history</h1>
-          <p>Find, review and export previous writing and SEO analyses.</p>
+          <p>Find, review and export previous AI writing analyses.</p>
         </div>
       </div>
 
@@ -65,10 +65,10 @@ export default function HistoryPage() {
           <DashboardShell>
             <div className="panel">
               <h2>All reports</h2>
-              <p>Search across your saved AI and SEO reports.</p>
+              <p>Search across your saved AI Detector and AI Humanizer reports.</p>
               <input
                 className="searchfield"
-                placeholder="Search reports by domain, text snippet, or tool"
+                placeholder="Search reports by text snippet or tool"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 style={{ marginBottom: 16 }}

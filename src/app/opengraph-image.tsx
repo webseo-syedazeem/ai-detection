@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "TextRank — Write better. Rank smarter.";
+export const alt = "TextRank — AI Content Detector & AI Humanizer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -67,7 +67,7 @@ export default function OpenGraphImage() {
               textTransform: "uppercase",
             }}
           >
-            Intelligent Writing &amp; SEO Workspace
+            Intelligent AI Writing Workspace
           </div>
           <div
             style={{
@@ -80,10 +80,10 @@ export default function OpenGraphImage() {
             }}
           >
             <span>Write with confidence.</span>
-            <span style={{ color: "#80dfbc" }}>Grow with insight.</span>
+            <span style={{ color: "#80dfbc" }}>Sound unmistakably human.</span>
           </div>
           <div style={{ display: "flex", fontSize: 26, color: "#c4d0df" }}>
-            AI Detector - AI Humanizer - DA Checker - Traffic Checker
+            AI Content Detector - AI to Human Text Converter
           </div>
         </div>
 
@@ -95,8 +95,8 @@ export default function OpenGraphImage() {
             color: "#dce5ef",
           }}
         >
-          <span>Live AI &amp; NLP Analysis</span>
-          <span>Real-Time DNS, SSL &amp; Rank Probes</span>
+          <span>Sentence-Level Detection</span>
+          <span>Tone-Aware Humanizing</span>
           <span>Saved Reports</span>
         </div>
       </div>

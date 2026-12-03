@@ -1,10 +1,6 @@
-export type ToolSlug =
-  | "ai-detector"
-  | "ai-humanizer"
-  | "da-checker"
-  | "traffic-checker";
+export type ToolSlug = "ai-detector" | "ai-humanizer";
 
-export type ToolIndex = 0 | 1 | 2 | 3;
+export type ToolIndex = 0 | 1;
 
 export type HumanizeTone = "Natural" | "Professional" | "Simple" | "Academic";
 
@@ -51,77 +47,7 @@ export interface HumanizerResult {
   engine: "hybrid-llm" | "nlp-rewrite-v2";
 }
 
-export interface DomainAuthorityResult {
-  domain: string;
-  finalUrl: string;
-  domainAuthority: number;
-  pageAuthority: number;
-  spamScore: number;
-  trustScore: number;
-  responseTimeMs: number;
-  httpStatus: number;
-  sslValid: boolean;
-  hstsEnabled: boolean;
-  domainAgeYears: number | null;
-  registrar: string | null;
-  createdDate: string | null;
-  cdnProvider: string | null;
-  dns: {
-    aRecords: string[];
-    mxRecords: string[];
-    nsRecords: string[];
-    hasSpf: boolean;
-    hasDmarc: boolean;
-  };
-  seoAudit: {
-    title: string;
-    titleLength: number;
-    metaDescription: string;
-    descriptionLength: number;
-    hasCanonical: boolean;
-    hasRobotsTxt: boolean;
-    hasSitemap: boolean;
-    h1Count: number;
-    schemaTypes: string[];
-    internalLinks: number;
-    externalLinks: number;
-  };
-  trend: { label: string; value: number }[];
-  source: string;
-}
-
-export interface TrafficResult {
-  domain: string;
-  finalUrl: string;
-  estimatedMonthlyVisits: number;
-  organicTraffic: number;
-  paidTraffic: number;
-  organicKeywords: number;
-  bounceRate: number;
-  avgSessionDuration: string;
-  pagesPerVisit: number;
-  globalRank: number | null;
-  visibilityScore: number;
-  responseTimeMs: number;
-  sitemapUrlsCount: number;
-  locales: string[];
-  topCountries: { country: string; code: string; share: number }[];
-  channels: { name: string; share: number }[];
-  topKeywords: {
-    keyword: string;
-    intent: "Informational" | "Commercial" | "Navigational";
-    estVolume: number;
-    position: number;
-  }[];
-  monthlyTrend: { label: string; visits: number }[];
-  source: string;
-}
-
-export type ToolResultData =
-  | DetectorResult
-  | HumanizerResult
-  | DomainAuthorityResult
-  | TrafficResult;
+export type ToolResultData = DetectorResult | HumanizerResult;
 
 export interface ReportRecord {
   id: string;

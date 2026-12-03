@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TextRank — Intelligent Writing & SEO Workspace",
+    name: "TextRank — AI Content Detector & AI Humanizer",
     short_name: "TextRank",
     description:
-      "AI Content Detector, AI Humanizer, Domain Authority Checker, and Website Traffic Checker in one intelligent workspace.",
+      "AI Content Detector and AI to Human Text Converter in one intelligent workspace.",
     start_url: "/",
     display: "standalone",
     background_color: "#142133",

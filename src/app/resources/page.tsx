@@ -8,7 +8,7 @@ import { StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 export const metadata: Metadata = {
   title: "Resources & Guides — TextRank",
   description:
-    "Practical guides on AI detection, natural writing editing, and domain authority SEO.",
+    "Practical guides on AI detection, natural writing editing, and burstiness.",
 };
 
 export default function ResourcesPage() {
@@ -18,7 +18,7 @@ export default function ResourcesPage() {
         <div className="wrap">
           <div className="kicker">THE KNOWLEDGE HUB</div>
           <h1>Learn something useful today.</h1>
-          <p>Practical guidance for writing clarity and SEO strategy.</p>
+          <p>Practical guidance for clear, authentic AI-assisted writing.</p>
         </div>
       </div>
 
@@ -34,7 +34,7 @@ export default function ResourcesPage() {
                   className="preview"
                   style={{ padding: 25, marginBottom: 18 }}
                 >
-                  <ToolIcon index={i} />
+                  <ToolIcon index={i % 2} />
                 </div>
                 <span className="kicker">{a.category}</span>
                 <h3>{a.title}</h3>

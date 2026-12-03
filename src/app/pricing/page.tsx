@@ -49,7 +49,7 @@ export default function PricingPage() {
               <strong>$0</strong>
               <p>For everyday exploration.</p>
               <ul>
-                <li>All four live tool workspaces</li>
+                <li>Full AI Detector &amp; AI Humanizer</li>
                 <li>Up to 1,000 words per analysis</li>
                 <li>Full report layouts &amp; exports</li>
               </ul>
@@ -69,7 +69,7 @@ export default function PricingPage() {
                   /mo
                 </span>
               </strong>
-              <p>For serious content and SEO workflows.</p>
+              <p>For high-volume writing &amp; editorial workflows.</p>
               <ul>
                 <li>5,000-word processing limit per run</li>
                 <li>Unlimited saved MongoDB report history</li>

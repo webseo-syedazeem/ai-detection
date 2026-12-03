@@ -7,13 +7,10 @@ import { motion } from "framer-motion";
 import { TOOLS } from "@/lib/content";
 import type {
   DetectorResult,
-  DomainAuthorityResult,
   HumanizerResult,
   ReportRecord,
-  TrafficResult,
 } from "@/lib/types";
 import {
-  AnimatedBarChart,
   AnimatedNumber,
   AnimatedScoreRing,
 } from "@/components/MotionPrimitives";
@@ -86,7 +83,7 @@ export default function ReportDetailPage() {
           <div className="wrap">
             <div className="kicker">REPORT</div>
             <h1>Report not found</h1>
-            <p>Run a tool to generate and view a live report.</p>
+            <p>Run AI Detector or AI Humanizer to generate a live report.</p>
           </div>
         </div>
         <div className="pagebody">
@@ -100,23 +97,19 @@ export default function ReportDetailPage() {
     );
   }
 
-  const tool = TOOLS[report.toolIndex];
+  const tool = TOOLS[report.toolIndex] || TOOLS[0];
   const isDetector = report.toolIndex === 0;
   const isHumanizer = report.toolIndex === 1;
-  const isDa = report.toolIndex === 2;
-  const isTraffic = report.toolIndex === 3;
 
   const detector = isDetector ? (report.resultData as DetectorResult) : null;
   const humanizer = isHumanizer ? (report.resultData as HumanizerResult) : null;
-  const da = isDa ? (report.resultData as DomainAuthorityResult) : null;
-  const traffic = isTraffic ? (report.resultData as TrafficResult) : null;
 
   return (
     <main className="pagewrap">
       <div className="pagehero">
         <div className="wrap">
           <div className="kicker">REPORT / {report.id}</div>
-          <h1>{tool?.name} report</h1>
+          <h1>{tool.name} report</h1>
           <p>
             {report.label} · {new Date(report.createdAt).toLocaleString()}
           </p>
@@ -166,7 +159,6 @@ export default function ReportDetailPage() {
             </Link>
           </div>
 
-          {/* DETECTOR REPORT */}
           {detector && (
             <>
               <div className="panel">
@@ -259,7 +251,6 @@ export default function ReportDetailPage() {
             </>
           )}
 
-          {/* HUMANIZER REPORT */}
           {humanizer && (
             <>
               <div className="panel">
@@ -273,7 +264,10 @@ export default function ReportDetailPage() {
                 </p>
                 <ul>
                   {humanizer.changesMade.map((c) => (
-                    <li key={c} style={{ color: "var(--muted)", marginBottom: 4 }}>
+                    <li
+                      key={c}
+                      style={{ color: "var(--muted)", marginBottom: 4 }}
+                    >
                       {c}
                     </li>
                   ))}
@@ -308,266 +302,11 @@ export default function ReportDetailPage() {
             </>
           )}
 
-          {/* DA CHECKER REPORT */}
-          {da && (
-            <>
-              <div className="panel">
-                <span className="pill">{da.source}</span>
-                <h2 style={{ marginTop: 14 }}>
-                  Executive summary · {da.domain}
-                </h2>
-                <p>
-                  Resolved {da.finalUrl} with HTTP {da.httpStatus} in{" "}
-                  {da.responseTimeMs}ms.{" "}
-                  {da.cdnProvider ? `Served via ${da.cdnProvider}.` : ""}
-                </p>
-              </div>
-
-              <div className="pagegrid">
-                <div className="panel">
-                  <small>Domain authority</small>
-                  <div className="bigmetric">
-                    <AnimatedNumber value={da.domainAuthority} />
-                  </div>
-                  <p>0–100 comparative authority index</p>
-                </div>
-                <div className="panel">
-                  <small>Page authority</small>
-                  <div className="bigmetric">
-                    <AnimatedNumber value={da.pageAuthority} />
-                  </div>
-                  <p>Landing URL signal strength</p>
-                </div>
-                <div className="panel">
-                  <small>Trust score</small>
-                  <div className="bigmetric">
-                    <AnimatedNumber value={da.trustScore} suffix="/100" />
-                  </div>
-                  <p>
-                    SSL {da.sslValid ? "Enabled" : "Missing"} ·{" "}
-                    {da.hstsEnabled ? "HSTS Active" : "No HSTS"}
-                  </p>
-                </div>
-                <div className="panel">
-                  <small>Spam risk</small>
-                  <div className="bigmetric">{da.spamScore}%</div>
-                  <p>Infrastructure &amp; link balance</p>
-                </div>
-                <div className="panel">
-                  <small>Domain age</small>
-                  <div className="bigmetric">
-                    {da.domainAgeYears !== null ? `${da.domainAgeYears} yrs` : "N/A"}
-                  </div>
-                  <p>{da.registrar || "Public RDAP lookup"}</p>
-                </div>
-                <div className="panel">
-                  <small>Response latency</small>
-                  <div className="bigmetric">{da.responseTimeMs} ms</div>
-                  <p>HTTP {da.httpStatus}</p>
-                </div>
-              </div>
-
-              <div className="panel">
-                <h2>12-month authority trend</h2>
-                <AnimatedBarChart
-                  data={da.trend}
-                  formatValue={(v) => `DA ${v}`}
-                  height={180}
-                />
-              </div>
-
-              <div className="panel">
-                <h2>Live Technical SEO &amp; DNS Audit</h2>
-                <div className="tablewrap">
-                  <table className="reporttable">
-                    <tbody>
-                      <tr>
-                        <th>Page Title</th>
-                        <td>
-                          {da.seoAudit.title} ({da.seoAudit.titleLength} chars)
-                        </td>
-                      </tr>
-                      <tr>
-                        <th>Meta Description</th>
-                        <td>
-                          {da.seoAudit.metaDescription} (
-                          {da.seoAudit.descriptionLength} chars)
-                        </td>
-                      </tr>
-                      <tr>
-                        <th>Canonical / H1</th>
-                        <td>
-                          Canonical: {da.seoAudit.hasCanonical ? "Yes" : "No"} ·
-                          H1 tags: {da.seoAudit.h1Count}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th>Robots &amp; Sitemap</th>
-                        <td>
-                          robots.txt:{" "}
-                          {da.seoAudit.hasRobotsTxt ? "Found" : "Missing"} ·
-                          sitemap.xml:{" "}
-                          {da.seoAudit.hasSitemap ? "Found" : "Missing"}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th>Schema.org Types</th>
-                        <td>
-                          {da.seoAudit.schemaTypes.length > 0
-                            ? da.seoAudit.schemaTypes.join(", ")
-                            : "None detected"}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th>Links</th>
-                        <td>
-                          {da.seoAudit.internalLinks} internal ·{" "}
-                          {da.seoAudit.externalLinks} external
-                        </td>
-                      </tr>
-                      <tr>
-                        <th>Email &amp; DNS Security</th>
-                        <td>
-                          SPF: {da.dns.hasSpf ? "Valid" : "Missing"} · DMARC:{" "}
-                          {da.dns.hasDmarc ? "Valid" : "Missing"} · NS:{" "}
-                          {da.dns.nsRecords.join(", ") || "N/A"}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </>
-          )}
-
-          {/* TRAFFIC CHECKER REPORT */}
-          {traffic && (
-            <>
-              <div className="panel">
-                <span className="pill">{traffic.source}</span>
-                <h2 style={{ marginTop: 14 }}>
-                  Search &amp; Traffic Overview · {traffic.domain}
-                </h2>
-                <p>
-                  Visibility Score {traffic.visibilityScore}/100 ·{" "}
-                  {traffic.sitemapUrlsCount.toLocaleString()} indexed sitemap URLs
-                  detected · {traffic.responseTimeMs}ms response time.
-                </p>
-              </div>
-
-              <div className="pagegrid">
-                <div className="panel">
-                  <small>Estimated monthly visits</small>
-                  <div className="bigmetric">
-                    <AnimatedNumber value={traffic.estimatedMonthlyVisits} compact />
-                  </div>
-                </div>
-                <div className="panel">
-                  <small>Organic search traffic</small>
-                  <div className="bigmetric">
-                    <AnimatedNumber value={traffic.organicTraffic} compact />
-                  </div>
-                </div>
-                <div className="panel">
-                  <small>Organic keywords</small>
-                  <div className="bigmetric">
-                    <AnimatedNumber value={traffic.organicKeywords} compact />
-                  </div>
-                </div>
-                <div className="panel">
-                  <small>Bounce rate</small>
-                  <div className="bigmetric">{traffic.bounceRate}%</div>
-                </div>
-                <div className="panel">
-                  <small>Avg. session duration</small>
-                  <div className="bigmetric">{traffic.avgSessionDuration}</div>
-                </div>
-                <div className="panel">
-                  <small>Pages per visit</small>
-                  <div className="bigmetric">{traffic.pagesPerVisit}</div>
-                </div>
-              </div>
-
-              <div className="panel">
-                <h2>12-month estimated traffic trend</h2>
-                <AnimatedBarChart
-                  data={traffic.monthlyTrend.map((m) => ({
-                    label: m.label,
-                    value: m.visits,
-                  }))}
-                  formatValue={(v) => `${v.toLocaleString()} visits`}
-                  height={180}
-                />
-              </div>
-
-              <div className="pagegrid" style={{ gridTemplateColumns: "1fr 1fr" }}>
-                <div className="panel">
-                  <h2>Traffic channels</h2>
-                  <div className="tablewrap">
-                    <table className="reporttable">
-                      <tbody>
-                        {traffic.channels.map((ch) => (
-                          <tr key={ch.name}>
-                            <td>{ch.name}</td>
-                            <td>
-                              <strong>{ch.share}%</strong>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <div className="panel">
-                  <h2>Top geographies</h2>
-                  <div className="tablewrap">
-                    <table className="reporttable">
-                      <tbody>
-                        {traffic.topCountries.map((c) => (
-                          <tr key={c.country}>
-                            <td>{c.country}</td>
-                            <td>
-                              <strong>{c.share}%</strong>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-
-              <div className="panel">
-                <h2>Detected site topics &amp; keywords</h2>
-                <div className="tablewrap">
-                  <table className="reporttable">
-                    <thead>
-                      <tr>
-                        <th>Keyword</th>
-                        <th>Intent</th>
-                        <th>Est. Volume</th>
-                        <th>Est. Position</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {traffic.topKeywords.map((kw) => (
-                        <tr key={kw.keyword}>
-                          <td>
-                            <strong>{kw.keyword}</strong>
-                          </td>
-                          <td>
-                            <span className="pill">{kw.intent}</span>
-                          </td>
-                          <td>{kw.estVolume.toLocaleString()}</td>
-                          <td>#{kw.position}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </>
+          {!detector && !humanizer && (
+            <div className="panel">
+              <h2>Saved output</h2>
+              <div className="reportcopy">{report.outputText}</div>
+            </div>
           )}
         </motion.div>
       </div>

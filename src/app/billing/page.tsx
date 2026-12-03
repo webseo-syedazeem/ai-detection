@@ -55,7 +55,7 @@ export default function BillingPage() {
               <p>
                 {user?.plan === "pro"
                   ? "You have 5,000-word processing capacity per run and unlimited saved report history."
-                  : "You currently have up to 1,000 words per run across all four live tools."}
+                  : "You currently have up to 1,000 words per run across AI Detector & AI Humanizer."}
               </p>
 
               {user ? (

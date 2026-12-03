@@ -91,7 +91,7 @@ export function AuthPageView({
                 ? "Create your account"
                 : "Welcome back"}
           </h1>
-          <p>Your personal writing and SEO workspace.</p>
+          <p>Your personal AI writing workspace.</p>
         </div>
       </div>
 
@@ -108,12 +108,12 @@ export function AuthPageView({
             </span>
             <h2>Make better work your everyday.</h2>
             <p>
-              Four focused tools, a single workspace, and a clearer view of your
-              content.
+              Two focused AI tools, a single workspace, and a clearer view of
+              your content.
             </p>
             <p>
               ✓ Saved MongoDB report history
-              <br />✓ Personal writing &amp; SEO workspace
+              <br />✓ AI Detector &amp; AI Humanizer workspace
               <br />✓ Full report exports &amp; tracking
             </p>
           </div>

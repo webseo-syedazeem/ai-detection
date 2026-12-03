@@ -13,8 +13,8 @@ export function Footer() {
             <div>
               <div className="logo">textrank.</div>
               <p>
-                Thoughtfully designed tools for clearer writing and smarter
-                digital growth.
+                Thoughtfully designed AI writing tools for clearer, more
+                natural content.
               </p>
             </div>
             <div>
@@ -23,9 +23,11 @@ export function Footer() {
               <Link href="/ai-humanizer">AI Humanizer</Link>
             </div>
             <div>
-              <h4>SEO Tools</h4>
-              <Link href="/da-checker">DA Checker</Link>
-              <Link href="/traffic-checker">Traffic Checker</Link>
+              <h4>Workspace</h4>
+              <Link href="/dashboard">Dashboard</Link>
+              <Link href="/history">Report history</Link>
+              <Link href="/login">Log in</Link>
+              <Link href="/signup">Create account</Link>
             </div>
             <div>
               <h4>Company</h4>
@@ -37,8 +39,8 @@ export function Footer() {
           </div>
           <div className="copyright">
             <span>
-              © {new Date().getFullYear()} TextRank · Intelligent Writing &amp;
-              SEO Workspace
+              © {new Date().getFullYear()} TextRank · Intelligent AI Writing
+              Workspace
             </span>
             <span>
               <Link href="/privacy">Privacy</Link> &nbsp; · &nbsp;{" "}

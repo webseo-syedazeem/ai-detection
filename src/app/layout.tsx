@@ -10,31 +10,30 @@ const appUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: "TextRank — Write better. Rank smarter.",
+    default: "TextRank — AI Content Detector & AI Humanizer",
     template: "%s | TextRank",
   },
   description:
-    "Refine your content, understand writing patterns and explore website performance — AI Detector, AI Humanizer, DA Checker & Traffic Checker in one intelligent workspace.",
+    "Analyze AI writing patterns and humanize your content naturally — AI Content Detector and AI to Human Converter in one intelligent workspace.",
   keywords: [
     "AI content detector",
+    "AI detector",
     "AI humanizer",
-    "domain authority checker",
-    "website traffic checker",
-    "SEO toolkit",
+    "AI to human text converter",
     "TextRank",
   ],
   openGraph: {
     type: "website",
-    title: "TextRank — Write better. Rank smarter.",
+    title: "TextRank — AI Content Detector & AI Humanizer",
     description:
-      "AI Detector, AI Humanizer, Domain Authority Checker & Website Traffic Checker in one intelligent workspace.",
+      "AI Content Detector and AI to Human Text Converter in one intelligent workspace.",
     siteName: "TextRank",
   },
   twitter: {
     card: "summary_large_image",
-    title: "TextRank — Write better. Rank smarter.",
+    title: "TextRank — AI Content Detector & AI Humanizer",
     description:
-      "AI Detector, AI Humanizer, Domain Authority Checker & Website Traffic Checker in one intelligent workspace.",
+      "AI Content Detector and AI to Human Text Converter in one intelligent workspace.",
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
@@ -54,7 +53,7 @@ export default function RootLayout({
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
-      "All-in-one writing and SEO workspace featuring AI Detector, AI Humanizer, Domain Authority Checker, and Website Traffic Checker.",
+      "AI writing workspace featuring live AI Content Detector and AI Humanizer tools.",
     offers: {
       "@type": "Offer",
       price: "0",

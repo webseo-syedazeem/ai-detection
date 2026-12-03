@@ -22,8 +22,8 @@ export default function DashboardPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const writingCount = reports.filter((r) => r.toolIndex < 2).length;
-  const seoCount = reports.filter((r) => r.toolIndex >= 2).length;
+  const detectorCount = reports.filter((r) => r.toolIndex === 0).length;
+  const humanizerCount = reports.filter((r) => r.toolIndex === 1).length;
 
   return (
     <main className="pagewrap">
@@ -33,7 +33,7 @@ export default function DashboardPage() {
           <h1>Your workspace</h1>
           <p>
             {user
-              ? `Welcome back, ${user.name}. Your saved analyses and tool workflows are ready.`
+              ? `Welcome back, ${user.name}. Your saved AI analyses and humanizer drafts are ready.`
               : "Explore your active session reports or sign in to sync across devices."}
           </p>
         </div>
@@ -54,15 +54,15 @@ export default function DashboardPage() {
                 </div>
               </div>
               <div className="panel">
-                <small>Writing reports</small>
+                <small>AI Detector runs</small>
                 <div className="bigmetric">
-                  <AnimatedNumber value={writingCount} />
+                  <AnimatedNumber value={detectorCount} />
                 </div>
               </div>
               <div className="panel">
-                <small>SEO reports</small>
+                <small>AI Humanizer runs</small>
                 <div className="bigmetric">
-                  <AnimatedNumber value={seoCount} />
+                  <AnimatedNumber value={humanizerCount} />
                 </div>
               </div>
             </div>
@@ -72,7 +72,7 @@ export default function DashboardPage() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
                   gap: 12,
                   marginTop: 16,
                 }}

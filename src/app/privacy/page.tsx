@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         <div className="wrap">
           <div className="kicker">LEGAL</div>
           <h1>Privacy policy</h1>
-          <p>How TextRank handles account, text, and domain report data.</p>
+          <p>How TextRank handles account, text, and analysis report data.</p>
         </div>
       </div>
 
@@ -22,8 +22,8 @@ export default function PrivacyPage() {
           <div className="panel" style={{ maxWidth: 840, margin: "0 auto" }}>
             <h2>Data we process</h2>
             <p>
-              TextRank processes text and public website domains submitted in our
-              writing and SEO tools in order to generate analysis reports. Saved
+              TextRank processes text submitted in our AI Detector and AI
+              Humanizer tools in order to generate analysis reports. Saved
               reports and account profiles are persisted securely in MongoDB for
               your workspace history.
             </p>

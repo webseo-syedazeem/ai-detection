@@ -48,7 +48,7 @@ export default function ContactPage() {
         <div className="wrap">
           <div className="kicker">SUPPORT</div>
           <h1>Contact us</h1>
-          <p>Tell us how we can help with your writing or SEO workflow.</p>
+          <p>Tell us how we can help with your AI writing workflow.</p>
         </div>
       </div>
 

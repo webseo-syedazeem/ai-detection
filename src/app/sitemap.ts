@@ -4,14 +4,12 @@ import { ARTICLES } from "@/lib/content";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base =
     process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
-    "https://ai-detection-webseo.vercel.app";
+    "https://ai-detection.vercel.app";
 
   const routes = [
     "",
     "/ai-detector",
     "/ai-humanizer",
-    "/da-checker",
-    "/traffic-checker",
     "/pricing",
     "/resources",
     "/contact",

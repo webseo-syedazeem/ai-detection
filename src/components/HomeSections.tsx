@@ -11,25 +11,14 @@ import {
 import { ARTICLES, FAQS, ROLES, TOOLS } from "@/lib/content";
 import { ToolIcon } from "./Icons";
 import {
-  AnimatedBarChart,
   AnimatedNumber,
+  AnimatedScoreRing,
   Reveal,
   StaggerGrid,
   StaggerItem,
   useApp,
 } from "./MotionPrimitives";
 import { WorkspaceTool } from "./WorkspaceTool";
-
-const SAMPLE_SEO_TREND = [
-  { label: "Jan", value: 30 },
-  { label: "Feb", value: 45 },
-  { label: "Mar", value: 39 },
-  { label: "Apr", value: 64 },
-  { label: "May", value: 58 },
-  { label: "Jun", value: 83 },
-  { label: "Jul", value: 76 },
-  { label: "Aug", value: 95 },
-];
 
 export function HomeSections() {
   const { user } = useApp();
@@ -46,7 +35,7 @@ export function HomeSections() {
 
   return (
     <main id="home">
-      {/* Hero + Embedded Live Workspace */}
+      {/* Hero + Embedded Live 2-Tool Workspace */}
       <section className="hero" ref={heroRef}>
         <motion.div
           className="hero-orb"
@@ -82,7 +71,7 @@ export function HomeSections() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
           >
-            <span className="dot" /> The intelligent writing &amp; SEO toolkit
+            <span className="dot" /> The intelligent AI writing toolkit
           </motion.div>
 
           <motion.h1
@@ -102,7 +91,7 @@ export function HomeSections() {
               transition={{ duration: 0.6, delay: 0.22 }}
               style={{ display: "inline-block" }}
             >
-              Grow with insight.
+              Sound unmistakably human.
             </motion.em>
           </motion.h1>
 
@@ -111,15 +100,15 @@ export function HomeSections() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.2 }}
           >
-            Refine your content, understand writing patterns and explore website
-            performance — all from one intuitive workspace.
+            Analyze AI writing patterns and refine your content to sound clear
+            and natural — all from one intuitive workspace.
           </motion.p>
 
           <div className="benefits">
             {[
               "Free to start",
               "Instant live analysis",
-              "Four powerful workflows",
+              "Two focused AI workflows",
             ].map((b, idx) => (
               <motion.span
                 key={b}
@@ -147,7 +136,7 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* Toolkit Cards */}
+      {/* Toolkit Cards (2 centered cards) */}
       <section className="section" id="tools">
         <div className="wrap">
           <Reveal className="heading">
@@ -158,12 +147,12 @@ export function HomeSections() {
               Nothing you don&apos;t.
             </h2>
             <p>
-              Four focused tools for content creators, marketers, and growing
-              businesses.
+              Two focused AI tools for writers, students, editors, and growing
+              teams.
             </p>
           </Reveal>
 
-          <StaggerGrid className="grid">
+          <StaggerGrid className="grid grid-2">
             {TOOLS.map((t, i) => (
               <StaggerItem key={t.slug}>
                 <motion.article
@@ -263,7 +252,7 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* 02 / Smarter SEO */}
+      {/* 02 / Smarter AI Detection */}
       <section className="section">
         <div className="wrap split">
           <Reveal x={-26} y={10}>
@@ -273,51 +262,53 @@ export function HomeSections() {
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
               >
-                <small>WEBSITE OVERVIEW · LIVE TELEMETRY</small>
-                <div className="metricgrid" style={{ marginTop: 16 }}>
+                <small>DETECTION OVERVIEW · LIVE SCORING</small>
+                <div style={{ margin: "18px 0 12px" }}>
+                  <AnimatedScoreRing
+                    score={18}
+                    label="AI probability"
+                    accentColor="#087e68"
+                  />
+                </div>
+                <div className="metricgrid">
                   <div className="metric">
-                    <small>Authority</small>
+                    <small>Human</small>
                     <strong>
-                      <AnimatedNumber value={74} />
+                      <AnimatedNumber value={82} suffix="%" />
                     </strong>
                   </div>
                   <div className="metric">
-                    <small>Visits</small>
+                    <small>Burstiness</small>
                     <strong>
-                      <AnimatedNumber value={148200} compact />
+                      <AnimatedNumber value={84} />
                     </strong>
                   </div>
                   <div className="metric">
-                    <small>Keywords</small>
+                    <small>Perplexity</small>
                     <strong>
-                      <AnimatedNumber value={6400} compact />
+                      <AnimatedNumber value={76} />
                     </strong>
                   </div>
                 </div>
-                <AnimatedBarChart
-                  data={SAMPLE_SEO_TREND}
-                  formatValue={(v) => `Index ${v}`}
-                  height={140}
-                />
-                <small style={{ display: "block", marginTop: 10 }}>
-                  Live domain &amp; visibility reporting built in
+                <small style={{ display: "block", marginTop: 12 }}>
+                  Sentence-by-sentence pattern highlighting included
                 </small>
               </motion.div>
             </div>
           </Reveal>
 
           <Reveal x={26} y={10} delay={0.1}>
-            <span className="kicker">02 / Smarter SEO</span>
-            <h2>See the bigger picture behind every domain.</h2>
+            <span className="kicker">02 / Smarter detection</span>
+            <h2>See the patterns behind every sentence.</h2>
             <p>
-              Explore the metrics that matter to your SEO strategy, from
-              authority to estimated search visibility.
+              Spot template AI phrasing, uniform sentence cadence, and low
+              burstiness before publishing or submitting your work.
             </p>
             <ul>
               {[
-                "Domain and page authority reports",
-                "Traffic and keyword overview",
-                "Clear, accessible data visualizations",
+                "Perplexity and burstiness analysis",
+                "Sentence-by-sentence highlight breakdown",
+                "Exportable TXT, JSON & Print/PDF reports",
               ].map((item, idx) => (
                 <motion.li
                   key={item}
@@ -335,8 +326,8 @@ export function HomeSections() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
-              <Link className="btn" href="/traffic-checker">
-                Explore Traffic Checker →
+              <Link className="btn" href="/ai-detector">
+                Explore AI Detector →
               </Link>
             </motion.div>
           </Reveal>
@@ -348,7 +339,7 @@ export function HomeSections() {
         <div className="wrap">
           <Reveal className="heading">
             <span className="kicker">Simple by design</span>
-            <h2>From question to clarity.</h2>
+            <h2>From draft to confidence.</h2>
           </Reveal>
 
           <StaggerGrid className="steps">
@@ -356,17 +347,17 @@ export function HomeSections() {
               {
                 step: "STEP 01",
                 title: "Choose your tool.",
-                desc: "Pick a writing or SEO workflow from the toolkit.",
+                desc: "Pick AI Detector or AI Humanizer from the workspace.",
               },
               {
                 step: "STEP 02",
-                title: "Add your input.",
-                desc: "Paste text, upload a text file or enter a domain.",
+                title: "Add your text.",
+                desc: "Paste your draft or upload a TXT file in seconds.",
               },
               {
                 step: "STEP 03",
                 title: "Review your results.",
-                desc: "Explore the report, refine your draft or export your output.",
+                desc: "Inspect flagged patterns, refine your tone or export.",
               },
             ].map((s) => (
               <StaggerItem key={s.step}>
@@ -386,7 +377,10 @@ export function HomeSections() {
       </section>
 
       {/* Dark Role Section */}
-      <section className="section dark" style={{ position: "relative", overflow: "hidden" }}>
+      <section
+        className="section dark"
+        style={{ position: "relative", overflow: "hidden" }}
+      >
         <motion.div
           style={{
             position: "absolute",
@@ -408,8 +402,8 @@ export function HomeSections() {
             <span className="kicker">Built around your work</span>
             <h2>For people who care about quality.</h2>
             <p>
-              Whether you&apos;re creating content or growing a brand, start
-              with a clearer understanding.
+              Whether you&apos;re verifying originality or polishing a draft,
+              start with a clearer understanding.
             </p>
           </Reveal>
 
@@ -426,7 +420,7 @@ export function HomeSections() {
                     style={{ display: "inline-block" }}
                     whileHover={{ rotate: 6, scale: 1.08 }}
                   >
-                    <ToolIcon index={i} />
+                    <ToolIcon index={i % 2} />
                   </motion.div>
                   <h3>{r.title}</h3>
                   <p>{r.description}</p>
@@ -444,7 +438,7 @@ export function HomeSections() {
             <span className="kicker">Flexible access</span>
             <h2>Start small. Grow at your pace.</h2>
             <p>
-              Transparent plans for individual writers, marketers, and growing
+              Transparent plans for individual writers, editors, and growing
               content teams.
             </p>
           </Reveal>
@@ -459,9 +453,9 @@ export function HomeSections() {
               >
                 <h3>Free</h3>
                 <strong>$0</strong>
-                <p>For everyday exploration.</p>
+                <p>For everyday writing workflows.</p>
                 <ul>
-                  <li>All four live tool workspaces</li>
+                  <li>Full AI Detector &amp; AI Humanizer</li>
                   <li>Up to 1,000 words per run</li>
                   <li>Full report exports &amp; history</li>
                 </ul>
@@ -493,7 +487,7 @@ export function HomeSections() {
                     /mo
                   </span>
                 </strong>
-                <p>For serious content and SEO workflows.</p>
+                <p>For high-volume writing &amp; editorial teams.</p>
                 <ul>
                   <li>5,000-word processing limit</li>
                   <li>Unlimited saved MongoDB history</li>
@@ -519,7 +513,7 @@ export function HomeSections() {
           <Reveal className="heading">
             <span className="kicker">The knowledge hub</span>
             <h2>Learn something useful today.</h2>
-            <p>Practical guides to help you make informed decisions.</p>
+            <p>Practical guides to help you write clearer, authentic prose.</p>
           </Reveal>
 
           <StaggerGrid
@@ -541,7 +535,7 @@ export function HomeSections() {
                     style={{ padding: 25, marginBottom: 18 }}
                     whileHover={{ scale: 1.03 }}
                   >
-                    <ToolIcon index={i} />
+                    <ToolIcon index={i % 2} />
                   </motion.div>
                   <span className="kicker">{a.category}</span>
                   <h3>{a.title}</h3>
@@ -634,9 +628,9 @@ export function HomeSections() {
                 animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
                 transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               />
-              <span className="kicker">Your next great idea starts here</span>
-              <h2>Make better work your everyday.</h2>
-              <p>Discover your new writing and SEO workspace.</p>
+              <span className="kicker">Your next great draft starts here</span>
+              <h2>Make better writing your everyday.</h2>
+              <p>Discover your AI detection and humanizing workspace.</p>
               <motion.div
                 style={{ display: "inline-block" }}
                 whileHover={{ scale: 1.04 }}

@@ -10,8 +10,6 @@ import { Reveal } from "./MotionPrimitives";
 
 export function ToolPageView({ toolIndex }: { toolIndex: ToolIndex }) {
   const tool = TOOLS[toolIndex];
-  const kicker =
-    toolIndex < 2 ? "AI WRITING TOOLS" : "SEO ANALYSIS TOOLS";
 
   return (
     <main className="pagewrap">
@@ -22,7 +20,7 @@ export function ToolPageView({ toolIndex }: { toolIndex: ToolIndex }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            {kicker}
+            AI WRITING TOOLS
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 14 }}

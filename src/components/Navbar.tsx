@@ -19,7 +19,7 @@ export function Navbar() {
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openDrop, setOpenDrop] = useState<"ai" | "seo" | null>(null);
+  const [openDrop, setOpenDrop] = useState(false);
 
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -34,7 +34,7 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
-    setOpenDrop(null);
+    setOpenDrop(false);
   }, [pathname]);
 
   async function handleLogout() {
@@ -48,7 +48,7 @@ export function Navbar() {
   return (
     <>
       <div className={`announcement${scrolled ? " hidden-on-scroll" : ""}`}>
-        Four essential tools. One intelligent workspace.{" "}
+        Two essential AI writing tools. One intelligent workspace.{" "}
         <Link href="/#tools">Explore the toolkit →</Link>
       </div>
 
@@ -82,25 +82,25 @@ export function Navbar() {
             <nav className={`links${mobileOpen ? " open" : ""}`} id="navlinks">
               <div
                 className="drop"
-                onMouseEnter={() => setOpenDrop("ai")}
-                onMouseLeave={() => setOpenDrop(null)}
+                onMouseEnter={() => setOpenDrop(true)}
+                onMouseLeave={() => setOpenDrop(false)}
               >
                 <button
                   type="button"
-                  aria-expanded={openDrop === "ai"}
-                  onClick={() => setOpenDrop(openDrop === "ai" ? null : "ai")}
+                  aria-expanded={openDrop}
+                  onClick={() => setOpenDrop((v) => !v)}
                 >
                   AI Tools{" "}
                   <motion.span
                     style={{ display: "inline-block" }}
-                    animate={{ rotate: openDrop === "ai" ? 180 : 0 }}
+                    animate={{ rotate: openDrop ? 180 : 0 }}
                     transition={{ duration: 0.2 }}
                   >
                     ▾
                   </motion.span>
                 </button>
                 <AnimatePresence>
-                  {openDrop === "ai" && (
+                  {openDrop && (
                     <motion.div
                       className="menu"
                       initial={{ opacity: 0, y: 10, scale: 0.96 }}
@@ -121,48 +121,9 @@ export function Navbar() {
                 </AnimatePresence>
               </div>
 
-              <div
-                className="drop"
-                onMouseEnter={() => setOpenDrop("seo")}
-                onMouseLeave={() => setOpenDrop(null)}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openDrop === "seo"}
-                  onClick={() => setOpenDrop(openDrop === "seo" ? null : "seo")}
-                >
-                  SEO Tools{" "}
-                  <motion.span
-                    style={{ display: "inline-block" }}
-                    animate={{ rotate: openDrop === "seo" ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    ▾
-                  </motion.span>
-                </button>
-                <AnimatePresence>
-                  {openDrop === "seo" && (
-                    <motion.div
-                      className="menu"
-                      initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <Link href="/da-checker">
-                        DA Checker
-                        <small>Explore website authority</small>
-                      </Link>
-                      <Link href="/traffic-checker">
-                        Traffic Checker
-                        <small>Understand search visibility</small>
-                      </Link>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
               {[
+                { href: "/ai-detector", label: "AI Detector" },
+                { href: "/ai-humanizer", label: "AI Humanizer" },
                 { href: "/pricing", label: "Pricing" },
                 { href: "/resources", label: "Resources" },
                 { href: "/#faq", label: "FAQs" },
