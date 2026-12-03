@@ -72,6 +72,18 @@ export async function analyzeDomainAuthority(
   if (probe.openPageRank.pageRankDecimal !== null) {
     da = clamp(Math.round(probe.openPageRank.pageRankDecimal * 10), 5, 100);
     source = "OpenPageRank + Live Technical Audit";
+  } else if (probe.tranco.rank !== null) {
+    // Logarithmic scale from live Tranco Top-1M web rank combined with live trust/SEO health
+    const rankScore = Math.max(
+      10,
+      Math.min(82, Math.round(92 - Math.log10(Math.max(1, probe.tranco.rank)) * 12.5))
+    );
+    da = clamp(
+      Math.round(rankScore * 0.72 + trustScore * 0.16 + techSeoScore * 0.12),
+      18,
+      98
+    );
+    source = `Tranco Global Rank (#${probe.tranco.rank.toLocaleString()}) + Live Technical Audit`;
   } else {
     const ageComponent =
       probe.rdap.domainAgeYears !== null
@@ -260,8 +272,15 @@ export async function analyzeWebsiteTraffic(
 
   // Derive visibility & traffic bracket from real observed scale signals
   let scaleIndex = 32;
+  const globalRank = probe.openPageRank.rank ?? probe.tranco.rank;
+
   if (probe.openPageRank.pageRankDecimal !== null) {
     scaleIndex = probe.openPageRank.pageRankDecimal * 10;
+  } else if (probe.tranco.rank !== null) {
+    scaleIndex = Math.max(
+      20,
+      Math.min(97, Math.round(100 - Math.log10(Math.max(1, probe.tranco.rank)) * 12))
+    );
   } else {
     scaleIndex =
       trustScore * 0.35 +
@@ -271,8 +290,11 @@ export async function analyzeWebsiteTraffic(
   }
 
   const visibilityScore = clamp(Math.round(scaleIndex), 15, 98);
-  // Exponential traffic curve grounded in visibility & site scale
-  const exponent = 2.6 + (visibilityScore / 100) * 3.8;
+  // Exponential traffic curve grounded in live global rank & site scale
+  const exponent =
+    globalRank !== null
+      ? Math.max(3.8, 8.8 - Math.log10(Math.max(1, globalRank)) * 0.85)
+      : 2.6 + (visibilityScore / 100) * 3.8;
   const estimatedMonthlyVisits = Math.round(Math.pow(10, exponent) / 10) * 10;
   const organicShare = clamp(Math.round(45 + (techSeoScore - 50) * 0.35), 32, 74);
   const organicTraffic = Math.round((estimatedMonthlyVisits * organicShare) / 100);
@@ -321,7 +343,7 @@ export async function analyzeWebsiteTraffic(
     bounceRate,
     avgSessionDuration,
     pagesPerVisit,
-    globalRank: probe.openPageRank.rank,
+    globalRank,
     visibilityScore,
     responseTimeMs: probe.responseTimeMs,
     sitemapUrlsCount: probe.seo.sitemapUrlsCount,
@@ -338,6 +360,8 @@ export async function analyzeWebsiteTraffic(
     source:
       probe.openPageRank.rank !== null
         ? "OpenPageRank + Live Site Crawl"
-        : "Live Sitemap, HTML & DNS Visibility Audit",
+        : probe.tranco.rank !== null
+          ? `Tranco Rank (#${probe.tranco.rank.toLocaleString()}) + Live Site Crawl`
+          : "Live Sitemap, HTML & DNS Visibility Audit",
   };
 }

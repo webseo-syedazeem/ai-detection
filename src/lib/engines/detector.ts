@@ -1,4 +1,5 @@
 import type { DetectorResult, DetectorSentence } from "../types";
+import { runFreeOrOptionalLlm } from "./llm-provider";
 
 const AI_MARKER_PATTERNS: { pattern: RegExp; label: string; weight: number }[] = [
   { pattern: /\bit is important to note\b/i, label: "Formulaic disclaimer phrase", weight: 22 },
@@ -274,66 +275,23 @@ export function analyzeTextDeterministic(text: string): DetectorResult {
 async function tryLlmClassification(
   text: string
 ): Promise<{ aiScore: number; summary: string } | null> {
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const openaiKey = process.env.OPENAI_API_KEY?.trim();
-
   const prompt = `Analyze the following text for likelihood of AI generation based on burstiness, phrasing predictability, and syntactic cadence. Respond ONLY with valid JSON: {"aiScore": <integer 0-100>, "summary": "<concise 1-sentence insight>"}.\n\nText:\n${text.slice(0, 4000)}`;
 
   try {
-    if (geminiKey) {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.1 },
-          }),
-          signal: AbortSignal.timeout(8000),
-        }
-      );
-      if (res.ok) {
-        const data = await res.json();
-        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (typeof parsed.aiScore === "number") {
-            return {
-              aiScore: clamp(Math.round(parsed.aiScore), 0, 100),
-              summary: String(parsed.summary || ""),
-            };
-          }
-        }
-      }
-    } else if (openaiKey) {
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${openaiKey}`,
-        },
-        body: JSON.stringify({
-          model: "gpt-4o-mini",
-          temperature: 0.1,
-          response_format: { type: "json_object" },
-          messages: [{ role: "user", content: prompt }],
-        }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const raw = data?.choices?.[0]?.message?.content;
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (typeof parsed.aiScore === "number") {
-            return {
-              aiScore: clamp(Math.round(parsed.aiScore), 0, 100),
-              summary: String(parsed.summary || ""),
-            };
-          }
-        }
-      }
+    const raw = await runFreeOrOptionalLlm({
+      prompt,
+      jsonMode: true,
+      temperature: 0.1,
+      timeoutMs: 8000,
+    });
+    if (!raw) return null;
+    const jsonMatch = raw.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : raw);
+    if (typeof parsed.aiScore === "number") {
+      return {
+        aiScore: clamp(Math.round(parsed.aiScore), 0, 100),
+        summary: String(parsed.summary || ""),
+      };
     }
   } catch {
     // Fall back silently to stylometric analysis

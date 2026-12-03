@@ -1,5 +1,6 @@
 import type { HumanizeTone, HumanizerResult } from "../types";
 import { analyzeTextDeterministic } from "./detector";
+import { runFreeOrOptionalLlm } from "./llm-provider";
 
 const PHRASE_REWRITES: {
   pattern: RegExp;
@@ -342,53 +343,14 @@ async function tryLlmHumanize(
   text: string,
   tone: HumanizeTone
 ): Promise<string | null> {
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const openaiKey = process.env.OPENAI_API_KEY?.trim();
   const instruction = `Rewrite the following text in a ${tone} human voice. Preserve all facts, numbers, and core meaning accurately. Vary sentence length naturally (mix short and medium sentences), avoid cliché AI transitions (such as furthermore, moreover, delve, tapestry, in conclusion, it is important to note), and output ONLY the rewritten text without commentary.\n\nText:\n${text.slice(0, 4000)}`;
 
-  try {
-    if (geminiKey) {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: instruction }] }],
-            generationConfig: { temperature: 0.65 },
-          }),
-          signal: AbortSignal.timeout(10000),
-        }
-      );
-      if (res.ok) {
-        const data = await res.json();
-        const out = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (out && out.length > 10) return out;
-      }
-    } else if (openaiKey) {
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${openaiKey}`,
-        },
-        body: JSON.stringify({
-          model: "gpt-4o-mini",
-          temperature: 0.65,
-          messages: [{ role: "user", content: instruction }],
-        }),
-        signal: AbortSignal.timeout(10000),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const out = data?.choices?.[0]?.message?.content?.trim();
-        if (out && out.length > 10) return out;
-      }
-    }
-  } catch {
-    // Fall back silently to NLP rewrite engine
-  }
-  return null;
+  const out = await runFreeOrOptionalLlm({
+    prompt: instruction,
+    temperature: 0.65,
+    timeoutMs: 10000,
+  });
+  return out && out.length > 10 ? out : null;
 }
 
 export async function humanizeText(

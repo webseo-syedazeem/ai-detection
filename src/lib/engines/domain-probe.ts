@@ -43,6 +43,10 @@ export interface DomainProbeData {
     rank: number | null;
     pageRankDecimal: number | null;
   };
+  tranco: {
+    rank: number | null;
+    history: number[];
+  };
   waybackSnapshotsPerMonth: number[];
 }
 
@@ -242,6 +246,34 @@ async function fetchOpenPageRank(domain: string) {
   }
 }
 
+async function fetchTrancoRank(domain: string): Promise<{
+  rank: number | null;
+  history: number[];
+}> {
+  try {
+    const res = await fetch(
+      `https://tranco-list.eu/api/ranks/domain/${encodeURIComponent(domain)}`,
+      { signal: AbortSignal.timeout(3000) }
+    );
+    if (!res.ok) return { rank: null, history: [] };
+    const data = await res.json();
+    const ranks: { date?: string; rank?: number }[] = Array.isArray(data?.ranks)
+      ? data.ranks
+      : [];
+    if (ranks.length === 0) return { rank: null, history: [] };
+    const latestRank =
+      typeof ranks[0]?.rank === "number" ? ranks[0].rank : null;
+    const history = ranks
+      .slice(0, 12)
+      .reverse()
+      .map((r) => (typeof r.rank === "number" ? r.rank : 0))
+      .filter((r) => r > 0);
+    return { rank: latestRank, history };
+  } catch {
+    return { rank: null, history: [] };
+  }
+}
+
 async function fetchWaybackPresence(domain: string): Promise<number[]> {
   try {
     const res = await fetch(
@@ -272,6 +304,7 @@ export async function probeDomain(rawInput: string): Promise<DomainProbeData> {
   const dnsPromise = fetchDnsInfo(domain);
   const rdapPromise = fetchRdap(domain);
   const oprPromise = fetchOpenPageRank(domain);
+  const trancoPromise = fetchTrancoRank(domain);
   const waybackPromise = fetchWaybackPresence(domain);
 
   let finalUrl = `https://${domain}`;
@@ -315,19 +348,27 @@ export async function probeDomain(rawInput: string): Promise<DomainProbeData> {
   }
 
   const origin = new URL(finalUrl).origin;
-  const [dnsData, rdapData, oprData, waybackData, robotsRes, sitemapRes] =
-    await Promise.all([
-      dnsPromise,
-      rdapPromise,
-      oprPromise,
-      waybackPromise,
-      fetch(`${origin}/robots.txt`, { signal: AbortSignal.timeout(2500) }).catch(
-        () => null
-      ),
-      fetch(`${origin}/sitemap.xml`, { signal: AbortSignal.timeout(3000) }).catch(
-        () => null
-      ),
-    ]);
+  const [
+    dnsData,
+    rdapData,
+    oprData,
+    trancoData,
+    waybackData,
+    robotsRes,
+    sitemapRes,
+  ] = await Promise.all([
+    dnsPromise,
+    rdapPromise,
+    oprPromise,
+    trancoPromise,
+    waybackPromise,
+    fetch(`${origin}/robots.txt`, { signal: AbortSignal.timeout(2500) }).catch(
+      () => null
+    ),
+    fetch(`${origin}/sitemap.xml`, { signal: AbortSignal.timeout(3000) }).catch(
+      () => null
+    ),
+  ]);
 
   const hasRobotsTxt = Boolean(robotsRes && robotsRes.ok);
   let hasSitemap = Boolean(sitemapRes && sitemapRes.ok);
@@ -456,6 +497,7 @@ export async function probeDomain(rawInput: string): Promise<DomainProbeData> {
     },
     rdap: rdapData,
     openPageRank: oprData,
+    tranco: trancoData,
     waybackSnapshotsPerMonth: waybackData,
   };
 }
