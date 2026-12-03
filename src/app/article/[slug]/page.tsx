@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTICLES } from "@/lib/content";
+import { Reveal } from "@/components/MotionPrimitives";
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
@@ -34,31 +35,33 @@ export default async function ArticlePage({
       </div>
 
       <div className="pagebody">
-        <div className="panel" style={{ maxWidth: 840, margin: "0 auto" }}>
-          {article.sections.map((sec) => (
-            <section key={sec.heading} style={{ marginBottom: 24 }}>
-              <h2 style={{ fontSize: 22, marginBottom: 8 }}>{sec.heading}</h2>
-              <p style={{ fontSize: 16 }}>{sec.body}</p>
-            </section>
-          ))}
+        <Reveal>
+          <div className="panel" style={{ maxWidth: 840, margin: "0 auto" }}>
+            {article.sections.map((sec) => (
+              <section key={sec.heading} style={{ marginBottom: 24 }}>
+                <h2 style={{ fontSize: 22, marginBottom: 8 }}>{sec.heading}</h2>
+                <p style={{ fontSize: 16 }}>{sec.body}</p>
+              </section>
+            ))}
 
-          <div
-            style={{
-              display: "flex",
-              gap: 12,
-              flexWrap: "wrap",
-              paddingTop: 18,
-              borderTop: "1px solid var(--line)",
-            }}
-          >
-            <Link className="btn" href="/resources">
-              Back to resources
-            </Link>
-            <Link className="btn light" href="/ai-detector">
-              Open AI Detector →
-            </Link>
+            <div
+              style={{
+                display: "flex",
+                gap: 12,
+                flexWrap: "wrap",
+                paddingTop: 18,
+                borderTop: "1px solid var(--line)",
+              }}
+            >
+              <Link className="btn" href="/resources">
+                Back to resources
+              </Link>
+              <Link className="btn light" href="/ai-detector">
+                Open AI Detector →
+              </Link>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </main>
   );

@@ -1,8 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ARTICLES, FAQS, ROLES, TOOLS } from "@/lib/content";
 import { ToolIcon } from "./Icons";
 import {
@@ -29,34 +34,45 @@ const SAMPLE_SEO_TREND = [
 export function HomeSections() {
   const { user } = useApp();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const orbParallaxY1 = useTransform(heroScroll, [0, 1], [0, 90]);
+  const orbParallaxY2 = useTransform(heroScroll, [0, 1], [0, -70]);
+  const workspaceScale = useTransform(heroScroll, [0, 0.7], [1, 0.985]);
 
   return (
     <main id="home">
       {/* Hero + Embedded Live Workspace */}
-      <section className="hero">
+      <section className="hero" ref={heroRef}>
         <motion.div
           className="hero-orb"
           style={{
-            width: 340,
-            height: 340,
+            width: 360,
+            height: 360,
             background: "#087e68",
             top: -80,
             right: "8%",
+            y: orbParallaxY1,
           }}
-          animate={{ y: [0, 18, 0], scale: [1, 1.05, 1] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ scale: [1, 1.07, 1], opacity: [0.32, 0.45, 0.32] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
           className="hero-orb"
           style={{
-            width: 280,
-            height: 280,
+            width: 300,
+            height: 300,
             background: "#3a6b7c",
             bottom: 80,
             left: "5%",
+            y: orbParallaxY2,
           }}
-          animate={{ y: [0, -16, 0], scale: [1, 1.08, 1] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ scale: [1, 1.1, 1], opacity: [0.28, 0.42, 0.28] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
         />
 
         <div className="wrap">
@@ -70,39 +86,61 @@ export function HomeSections() {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.65,
+              delay: 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             Write with confidence.
             <br />
-            <em>Grow with insight.</em>
+            <motion.em
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.22 }}
+              style={{ display: "inline-block" }}
+            >
+              Grow with insight.
+            </motion.em>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16 }}
+            transition={{ duration: 0.55, delay: 0.2 }}
           >
             Refine your content, understand writing patterns and explore website
             performance — all from one intuitive workspace.
           </motion.p>
 
-          <motion.div
-            className="benefits"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.24 }}
-          >
-            <span>Free to start</span>
-            <span>Instant live analysis</span>
-            <span>Four powerful workflows</span>
-          </motion.div>
+          <div className="benefits">
+            {[
+              "Free to start",
+              "Instant live analysis",
+              "Four powerful workflows",
+            ].map((b, idx) => (
+              <motion.span
+                key={b}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.28 + idx * 0.08 }}
+              >
+                {b}
+              </motion.span>
+            ))}
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 26 }}
+            style={{ scale: workspaceScale }}
+            initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.7,
+              delay: 0.34,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             <WorkspaceTool defaultTool={0} />
           </motion.div>
@@ -128,12 +166,22 @@ export function HomeSections() {
           <StaggerGrid className="grid">
             {TOOLS.map((t, i) => (
               <StaggerItem key={t.slug}>
-                <article className="card" style={{ height: "100%" }}>
-                  <ToolIcon index={i} />
+                <motion.article
+                  className="card"
+                  style={{ height: "100%" }}
+                  whileHover={{ y: -8, scale: 1.015 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                >
+                  <motion.div
+                    style={{ display: "inline-block" }}
+                    whileHover={{ rotate: -6, scale: 1.08 }}
+                  >
+                    <ToolIcon index={i} />
+                  </motion.div>
                   <h3>{t.name}</h3>
                   <p>{t.description}</p>
                   <Link href={`/${t.slug}`}>Open tool →</Link>
-                </article>
+                </motion.article>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -143,7 +191,7 @@ export function HomeSections() {
       {/* 01 / Better writing */}
       <section className="section alt">
         <div className="wrap split">
-          <Reveal>
+          <Reveal x={-26} y={10}>
             <span className="kicker">01 / Better writing</span>
             <h2>Make every word sound like you.</h2>
             <p>
@@ -152,21 +200,42 @@ export function HomeSections() {
               voice.
             </p>
             <ul>
-              <li>Choose a tone that matches your audience</li>
-              <li>Review changes before using the output</li>
-              <li>Keep your meaning and citations intact</li>
+              {[
+                "Choose a tone that matches your audience",
+                "Review changes before using the output",
+                "Keep your meaning and citations intact",
+              ].map((item, idx) => (
+                <motion.li
+                  key={item}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.1 + idx * 0.08 }}
+                >
+                  {item}
+                </motion.li>
+              ))}
             </ul>
-            <Link className="btn" href="/ai-humanizer">
-              Try AI Humanizer →
-            </Link>
+            <motion.div
+              style={{ display: "inline-block" }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <Link className="btn" href="/ai-humanizer">
+                Try AI Humanizer →
+              </Link>
+            </motion.div>
           </Reveal>
 
-          <Reveal delay={0.12}>
+          <Reveal x={26} y={10} delay={0.1}>
             <div className="preview">
               <motion.div
                 className="sheet"
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.2 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.12 }}
+                whileHover={{ y: -4, scale: 1.01 }}
               >
                 <small>BEFORE · ORIGINAL DRAFT</small>
                 <p>
@@ -176,8 +245,12 @@ export function HomeSections() {
               </motion.div>
               <motion.div
                 className="sheet"
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.2 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.25 }}
+                whileHover={{ y: -4, scale: 1.01 }}
+                style={{ border: "1px solid #80dfbc" }}
               >
                 <small>AFTER · REVISED DRAFT</small>
                 <p>
@@ -193,9 +266,13 @@ export function HomeSections() {
       {/* 02 / Smarter SEO */}
       <section className="section">
         <div className="wrap split">
-          <Reveal>
+          <Reveal x={-26} y={10}>
             <div className="preview">
-              <div className="sheet">
+              <motion.div
+                className="sheet"
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.25 }}
+              >
                 <small>WEBSITE OVERVIEW · LIVE TELEMETRY</small>
                 <div className="metricgrid" style={{ marginTop: 16 }}>
                   <div className="metric">
@@ -225,11 +302,11 @@ export function HomeSections() {
                 <small style={{ display: "block", marginTop: 10 }}>
                   Live domain &amp; visibility reporting built in
                 </small>
-              </div>
+              </motion.div>
             </div>
           </Reveal>
 
-          <Reveal delay={0.12}>
+          <Reveal x={26} y={10} delay={0.1}>
             <span className="kicker">02 / Smarter SEO</span>
             <h2>See the bigger picture behind every domain.</h2>
             <p>
@@ -237,13 +314,31 @@ export function HomeSections() {
               authority to estimated search visibility.
             </p>
             <ul>
-              <li>Domain and page authority reports</li>
-              <li>Traffic and keyword overview</li>
-              <li>Clear, accessible data visualizations</li>
+              {[
+                "Domain and page authority reports",
+                "Traffic and keyword overview",
+                "Clear, accessible data visualizations",
+              ].map((item, idx) => (
+                <motion.li
+                  key={item}
+                  initial={{ opacity: 0, x: 12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.1 + idx * 0.08 }}
+                >
+                  {item}
+                </motion.li>
+              ))}
             </ul>
-            <Link className="btn" href="/traffic-checker">
-              Explore Traffic Checker →
-            </Link>
+            <motion.div
+              style={{ display: "inline-block" }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <Link className="btn" href="/traffic-checker">
+                Explore Traffic Checker →
+              </Link>
+            </motion.div>
           </Reveal>
         </div>
       </section>
@@ -257,34 +352,58 @@ export function HomeSections() {
           </Reveal>
 
           <StaggerGrid className="steps">
-            <StaggerItem>
-              <div className="step">
-                <b>STEP 01</b>
-                <h3>Choose your tool.</h3>
-                <p>Pick a writing or SEO workflow from the toolkit.</p>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="step">
-                <b>STEP 02</b>
-                <h3>Add your input.</h3>
-                <p>Paste text, upload a text file or enter a domain.</p>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="step">
-                <b>STEP 03</b>
-                <h3>Review your results.</h3>
-                <p>Explore the report, refine your draft or export your output.</p>
-              </div>
-            </StaggerItem>
+            {[
+              {
+                step: "STEP 01",
+                title: "Choose your tool.",
+                desc: "Pick a writing or SEO workflow from the toolkit.",
+              },
+              {
+                step: "STEP 02",
+                title: "Add your input.",
+                desc: "Paste text, upload a text file or enter a domain.",
+              },
+              {
+                step: "STEP 03",
+                title: "Review your results.",
+                desc: "Explore the report, refine your draft or export your output.",
+              },
+            ].map((s) => (
+              <StaggerItem key={s.step}>
+                <motion.div
+                  className="step"
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <b>{s.step}</b>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </motion.div>
+              </StaggerItem>
+            ))}
           </StaggerGrid>
         </div>
       </section>
 
       {/* Dark Role Section */}
-      <section className="section dark">
-        <div className="wrap">
+      <section className="section dark" style={{ position: "relative", overflow: "hidden" }}>
+        <motion.div
+          style={{
+            position: "absolute",
+            width: 420,
+            height: 420,
+            borderRadius: "50%",
+            background: "radial-gradient(circle, #087e6830, transparent 70%)",
+            top: -120,
+            left: "50%",
+            x: "-50%",
+            pointerEvents: "none",
+          }}
+          animate={{ scale: [1, 1.15, 1] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        <div className="wrap" style={{ position: "relative" }}>
           <Reveal className="heading">
             <span className="kicker">Built around your work</span>
             <h2>For people who care about quality.</h2>
@@ -297,11 +416,21 @@ export function HomeSections() {
           <StaggerGrid className="grid">
             {ROLES.map((r, i) => (
               <StaggerItem key={r.title}>
-                <article className="card" style={{ height: "100%" }}>
-                  <ToolIcon index={i} />
+                <motion.article
+                  className="card"
+                  style={{ height: "100%" }}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                >
+                  <motion.div
+                    style={{ display: "inline-block" }}
+                    whileHover={{ rotate: 6, scale: 1.08 }}
+                  >
+                    <ToolIcon index={i} />
+                  </motion.div>
                   <h3>{r.title}</h3>
                   <p>{r.description}</p>
-                </article>
+                </motion.article>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -322,7 +451,12 @@ export function HomeSections() {
 
           <StaggerGrid className="pricing">
             <StaggerItem>
-              <div className="price" style={{ height: "100%" }}>
+              <motion.div
+                className="price"
+                style={{ height: "100%" }}
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 300, damping: 24 }}
+              >
                 <h3>Free</h3>
                 <strong>$0</strong>
                 <p>For everyday exploration.</p>
@@ -331,22 +465,31 @@ export function HomeSections() {
                   <li>Up to 1,000 words per run</li>
                   <li>Full report exports &amp; history</li>
                 </ul>
-                <Link
-                  className="btn light"
-                  href={user ? "/dashboard" : "/signup"}
-                >
-                  {user ? "Open dashboard" : "Start exploring"}
-                </Link>
-              </div>
+                <motion.div whileTap={{ scale: 0.97 }}>
+                  <Link
+                    className="btn light"
+                    href={user ? "/dashboard" : "/signup"}
+                  >
+                    {user ? "Open dashboard" : "Start exploring"}
+                  </Link>
+                </motion.div>
+              </motion.div>
             </StaggerItem>
 
             <StaggerItem>
-              <div className="price pro" style={{ height: "100%" }}>
+              <motion.div
+                className="price pro"
+                style={{ height: "100%" }}
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 300, damping: 24 }}
+              >
                 <span className="tag">PROFESSIONAL</span>
                 <h3>Professional</h3>
                 <strong>
                   $29
-                  <span style={{ fontSize: 16, fontWeight: 500, letterSpacing: 0 }}>
+                  <span
+                    style={{ fontSize: 16, fontWeight: 500, letterSpacing: 0 }}
+                  >
                     /mo
                   </span>
                 </strong>
@@ -356,13 +499,15 @@ export function HomeSections() {
                   <li>Unlimited saved MongoDB history</li>
                   <li>Full PDF, TXT &amp; JSON exports</li>
                 </ul>
-                <Link
-                  className="btn"
-                  href={user ? "/billing" : "/signup?plan=pro"}
-                >
-                  {user?.plan === "pro" ? "Manage Pro plan" : "Upgrade to Pro"}
-                </Link>
-              </div>
+                <motion.div whileTap={{ scale: 0.97 }}>
+                  <Link
+                    className="btn"
+                    href={user ? "/billing" : "/signup?plan=pro"}
+                  >
+                    {user?.plan === "pro" ? "Manage Pro plan" : "Upgrade to Pro"}
+                  </Link>
+                </motion.div>
+              </motion.div>
             </StaggerItem>
           </StaggerGrid>
         </div>
@@ -379,21 +524,29 @@ export function HomeSections() {
 
           <StaggerGrid
             className="grid"
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))" }}
+            style={{
+              gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+            }}
           >
             {ARTICLES.map((a, i) => (
               <StaggerItem key={a.slug}>
-                <article className="card" style={{ height: "100%" }}>
-                  <div
+                <motion.article
+                  className="card"
+                  style={{ height: "100%" }}
+                  whileHover={{ y: -7 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                >
+                  <motion.div
                     className="preview"
                     style={{ padding: 25, marginBottom: 18 }}
+                    whileHover={{ scale: 1.03 }}
                   >
                     <ToolIcon index={i} />
-                  </div>
+                  </motion.div>
                   <span className="kicker">{a.category}</span>
                   <h3>{a.title}</h3>
                   <Link href={`/article/${a.slug}`}>Read guide →</Link>
-                </article>
+                </motion.article>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -412,7 +565,14 @@ export function HomeSections() {
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={item.q} className="faq-item">
+                <motion.div
+                  key={item.q}
+                  className="faq-item"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                >
                   <button
                     type="button"
                     className="faq-trigger"
@@ -434,14 +594,17 @@ export function HomeSections() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{
+                          duration: 0.28,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                         style={{ overflow: "hidden" }}
                       >
                         <p style={{ margin: "0 0 20px" }}>{item.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -452,14 +615,38 @@ export function HomeSections() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <Reveal>
-            <div className="cta">
+            <motion.div
+              className="cta"
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.25 }}
+            >
+              <motion.div
+                style={{
+                  position: "absolute",
+                  width: 320,
+                  height: 320,
+                  borderRadius: "50%",
+                  background: "radial-gradient(circle, #80dfbc24, transparent 70%)",
+                  top: -120,
+                  right: "10%",
+                  pointerEvents: "none",
+                }}
+                animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              />
               <span className="kicker">Your next great idea starts here</span>
               <h2>Make better work your everyday.</h2>
               <p>Discover your new writing and SEO workspace.</p>
-              <Link className="btn" href="/#workspace">
-                Explore free tools ↗
-              </Link>
-            </div>
+              <motion.div
+                style={{ display: "inline-block" }}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+              >
+                <Link className="btn" href="/#workspace">
+                  Explore free tools ↗
+                </Link>
+              </motion.div>
+            </motion.div>
           </Reveal>
         </div>
       </section>
